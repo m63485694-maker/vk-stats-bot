@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4 # Обновили до v4
 
       - name: Set up Python
-        uses: actions/setup-python@v4
+        uses: actions/setup-python@v5 # Обновили до v5
         with:
-          python-version: '3.9'
+          python-version: '3.12' # Указали новую, актуальную версию
 
       - name: Install dependencies
         run: pip install requests
@@ -23,7 +23,7 @@ jobs:
       - name: Run script to fetch VK data
         env:
           VK_TOKEN: ${{ secrets.VK_TOKEN }}
-          VK_GROUP_ID: '239625737' # Только цифры, без 'club'
+          VK_GROUP_ID: '239625737' # Только цифры
         run: python fetch_vk.py
 
       - name: Commit and push if changes
