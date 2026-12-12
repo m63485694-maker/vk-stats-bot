@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика группы ВК</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #edeef0; /* Цвет фона как в ВК */
+            color: #000;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 30px;
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 1px solid #e0e0e0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2787f5; /* Синий цвет ВК */
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #656565;
+            margin-top: 5px;
+        }
+        .users-list {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .users-list h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #e64646; /* Красный цвет для ушедших */
+        }
+        .user-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .user-item img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 15px;
+            background: #ddd;
+        }
+        .user-name {
+            font-weight: 500;
+        }
+        .empty-message {
+            color: #656565;
+            font-style: italic;
+            text-align: center;
+        }
+        .update-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Статистика сообщества</h1>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <span class="stat-value" id="total-count">...</span>
+                <span class="stat-label">Всего участников</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="left-count" style="color: #e64646;">...</span>
+                <span class="stat-label">Отписалось</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="joined-count" style="color: #4bb34b;">...</span>
+                <span class="stat-label">Присоединилось</span>
+            </div>
+        </div>
+
+        <div class="users-list" id="users-container">
+            <h3>Кто отписался (за последние 24 часа):</h3>
+            <div id="users-list-inner">
+                <p class="empty-message">Загрузка данных...</p>
+            </div>
+        </div>
+
+        <div class="update-time" id="update-time"></div>
+    </div>
+
+    <script>
+        // Ждем загрузки страницы и запрашиваем data.json
+        document.addEventListener('DOMContentLoaded', () => {
+            fetch('data.json')
+                .then(response => {
+                    if (!response.ok) throw new Error('Файл data.json не найден');
+                    return response.json();
+                })
+                .then(data => {
+                    // Обновляем цифры
+                    document.getElementById('total-count').textContent = data.count || 0;
+                    document.getElementById('left-count').textContent = data.left_today || 0;
+                    document.getElementById('joined-count').textContent = data.joined_today || 0;
+                    
+                    // Обновляем время
+                    if (data.updated_at) {
+                        document.getElementById('update-time').textContent = 'Последнее обновление: ' + data.updated_at;
+                    }
+
+                    // Выводим список ушедших
+                    const container = document.getElementById('users-list-inner');
+                    container.innerHTML = ''; // Очищаем "Загрузку..."
+
+                    if (data.left_users && data.left_users.length > 0) {
+                        data.left_users.forEach(user => {
+                            const userDiv = document.createElement('div');
+                            userDiv.className = 'user-item';
+                            
+                            // Картинка (если нет фото, ставим заглушку)
+                            const img = document.createElement('img');
+                            img.src = user.photo || 'https://vk.com/images/camera_100.png';
+                            
+                            // Имя
+                            const nameSpan = document.createElement('span');
+                            nameSpan.className = 'user-name';
+                            nameSpan.textContent = user.name;
+                            
+                            userDiv.appendChild(img);
+                            userDiv.appendChild(nameSpan);
+                            container.appendChild(userDiv);
+                        });
+                    } else {
+                        container.innerHTML = '<p class="empty-message">Все на месте! Никто не отписался.</p>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка:', error);
+                    document.getElementById('users-list-inner').innerHTML = '<p class="empty-message">Не удалось загрузить данные.</p>';
+                });
+        });
+    </script>
+
+</body>
+</html>
