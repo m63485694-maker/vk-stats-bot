@@ -2,7 +2,7 @@ name: VK Group Stats
 
 on:
   schedule:
-    - cron: '0 */00 * * *' # Запускать каждые 24 часов (можно поменять)
+    - cron: '0 0 * * *' # Каждый день в 00:00 UTC (03:00 по МСК)
   workflow_dispatch: # Позволяет запускать вручную
 
 jobs:
@@ -22,8 +22,8 @@ jobs:
 
       - name: Run script to fetch VK data
         env:
-          VK_TOKEN: ${{ secrets.VK_TOKEN }} # Берем ключ из секретов
-          VK_GROUP_ID: '239625737' # ЗАМЕНИТЕ НА ID ВАШЕЙ ГРУППЫ (только цифры)
+          VK_TOKEN: ${{ secrets.VK_TOKEN }}
+          VK_GROUP_ID: '239625737' # Только цифры, без 'club'
         run: python fetch_vk.py
 
       - name: Commit and push if changes
