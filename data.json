@@ -1,13 +1,7 @@
 {
   "count": 97,
-  "updated_at": "2026-12-12 17:35:57.649027",
-  "left_today": 1,
+  "updated_at": "2026-12-13 01:32:03.326882",
+  "left_today": 0,
   "joined_today": 0,
-  "left_users": [
-    {
-      "id": 10814727,
-      "name": "Софья Устименко",
-      "photo": "https://sun1-24.userapi.com/s/v1/ig2/t2M7OWRZM7r5YN0xti0YAQVEs9SraFgEEdvBi7T-sgKh5FO1-hw0o3G3RD_J4bVtJ27rlitI56T7eTpJHoaS4AsB.jpg?quality=95&crop=363,454,1505,1505&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=100x100"
-    }
-  ]
+  "left_users": []
 }
