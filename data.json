@@ -1,7 +1,13 @@
 {
-  "count": 97,
-  "updated_at": "2026-12-15 01:25:56.648880",
-  "left_today": 0,
+  "count": 96,
+  "updated_at": "2026-12-16 01:01:22.077518",
+  "left_today": 1,
   "joined_today": 0,
-  "left_users": []
+  "left_users": [
+    {
+      "id": 139123180,
+      "name": "Карина Агапова",
+      "photo": "https://sun1-47.userapi.com/s/v1/ig2/A_cQVY0EPtQwGzLU6i5KVrhn2bnEJHk7c3psLDQeg5TUZEfJrUAd_oJ-iwhh8Y-pYO95OXCPf5bAYxgqB55tzIlZ.jpg?quality=95&crop=8,266,1907,1907&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=100x100"
+    }
+  ]
 }
