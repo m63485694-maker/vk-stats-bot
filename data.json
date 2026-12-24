@@ -1,7 +1,13 @@
 {
-  "count": 97,
-  "updated_at": "2026-12-23 00:49:07.813546",
-  "left_today": 0,
-  "joined_today": 0,
-  "left_users": []
+  "count": 98,
+  "updated_at": "2026-12-24 00:47:43.558019",
+  "left_today": 1,
+  "joined_today": 2,
+  "left_users": [
+    {
+      "id": 145905089,
+      "name": "Анастасия Аникина",
+      "photo": "https://sun9-15.userapi.com/s/v1/ig2/z6qxA2TiZx9-E4-24CEosR6yd0iNM_W0L3LCffqKZhWE-aNXaqQsY3uSLEEOf_zg-mP8t8weQ-8ex8M_l7kEhQhk.jpg?quality=95&crop=0,339,1920,1920&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480,540x540,640x640,720x720,1080x1080,1280x1280,1440x1440&ava=1&cs=100x100"
+    }
+  ]
 }
