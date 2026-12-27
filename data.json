@@ -1,13 +1,7 @@
 {
   "count": 101,
-  "updated_at": "2026-12-26 05:12:05.475016",
-  "left_today": 1,
-  "joined_today": 1,
-  "left_users": [
-    {
-      "id": 736613026,
-      "name": "Наталья Березина",
-      "photo": "https://sun9-2.userapi.com/s/v1/ig2/zk6gTr55FlnTDL2LfTsV9KoVPbhgTkQCtbRq3Wl6X7Imi-w8sM8XLVFgqR5C0CiaXPOCEozfqRYuiulfY3dlSUqr.jpg?quality=95&crop=139,411,499,499&as=32x32,48x48,72x72,108x108,160x160,240x240,360x360,480x480&ava=1&cs=100x100"
-    }
-  ]
+  "updated_at": "2026-12-27 04:58:14.871468",
+  "left_today": 0,
+  "joined_today": 0,
+  "left_users": []
 }
